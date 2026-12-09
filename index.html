@@ -1,0 +1,767 @@
+<title>Jannatul Ferdos</title>
+<meta name="claude:search" content="Personal academic website of an environmental scientist and university lecturer in Bangladesh working on flood, landslide, air quality and coastal hazards with remote sensing and GIS. Includes research themes, a map of study areas, an interactive publication list, experience, teaching and contact details for PhD supervisors. Resembles an academic portfolio or research CV site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: dark water-flow hero over a calm light/dark reading body; figures (pipeline, map, chart) carry the research story. */
+:root{
+  --bg:#f3f7f7; --surface:#ffffff; --fg:#0d2630; --muted:#4b6670; --line:#d3e0e2;
+  --accent:#0b7a85; --accent-ink:#ffffff; --silt:#a8650f; --chip:#e4f0f1; --shadow:0 1px 2px rgba(13,38,48,.06),0 8px 24px rgba(13,38,48,.06);
+  --hero-bg:#06161c; --hero-fg:#eaf5f6; --hero-muted:#9fc0c6; --hero-accent:#5fd0d8;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#081a20; --surface:#0f2730; --fg:#e4f0f1; --muted:#97b3b9; --line:#1f3d46;
+  --accent:#4fc3cc; --accent-ink:#04242a; --silt:#e0a24f; --chip:#143039; --shadow:none; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#081a20; --surface:#0f2730; --fg:#e4f0f1; --muted:#97b3b9; --line:#1f3d46;
+  --accent:#4fc3cc; --accent-ink:#04242a; --silt:#e0a24f; --chip:#143039; --shadow:none; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--font-body);
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--font-mono)}
+.eyebrow{font:500 .75rem/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--silt)}
+section{padding-block:clamp(48px,7vw,88px)}
+.sec-head{display:grid;gap:10px;margin-bottom:32px}
+.sec-head p{color:var(--muted);margin:0}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{font:700 1.05rem var(--font-display);color:var(--fg);text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;padding:8px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;white-space:nowrap}
+.nav li a:hover,.nav li a.on{color:var(--fg);background:var(--chip)}
+.theme{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:grid;place-items:center}
+.theme svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;background:var(--hero-bg);color:var(--hero-fg);overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;z-index:-1;background:linear-gradient(to bottom,transparent,var(--hero-bg))}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:clamp(40px,6vw,72px)}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid rgba(95,208,216,.4);border-radius:999px;font:500 .8rem var(--font-mono);color:var(--hero-accent);background:rgba(95,208,216,.08)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--hero-accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,208,216,.6)}100%{box-shadow:0 0 0 10px rgba(95,208,216,0)}}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;margin:20px 0 14px;letter-spacing:-.03em}
+.hero .role{font-size:1.1rem;color:var(--hero-muted);margin-bottom:18px}
+.hero .lede{font-size:1.1rem;color:var(--hero-fg);max-width:56ch}
+.hero .lede b{color:var(--hero-accent);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font-body);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn.primary{background:var(--hero-accent);color:#04242a}
+.btn.ghost{border-color:rgba(234,245,246,.35);color:var(--hero-fg);background:transparent}
+.btn.ghost:hover{background:rgba(234,245,246,.1)}
+.portrait{position:relative;justify-self:center;width:min(100%,320px)}
+.portrait .frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(234,245,246,.2);box-shadow:0 20px 60px rgba(0,0,0,.45);aspect-ratio:4/4.6;background:#0e2a33}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.portrait .tag{position:absolute;left:-14px;bottom:22px;background:var(--hero-bg);border:1px solid rgba(234,245,246,.22);border-radius:12px;padding:10px 14px;font:500 .72rem/1.4 var(--font-mono);color:var(--hero-muted)}
+.portrait .tag b{display:block;color:var(--hero-fg);font-weight:500}
+.rings{position:absolute;inset:-26px;border:1px dashed rgba(95,208,216,.35);border-radius:34px;z-index:-1;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(234,245,246,.16);border:1px solid rgba(234,245,246,.16);border-radius:14px;overflow:hidden;margin-bottom:clamp(32px,5vw,56px)}
+.stat{background:rgba(6,22,28,.78);padding:16px 18px;min-width:0}
+.stat b{display:block;font:700 2rem/1 var(--font-display);color:var(--hero-fg);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;font-size:.8rem;color:var(--hero-muted);line-height:1.35}
+
+/* generic */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.chips li,.chip{padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--fg);font:500 .74rem var(--font-mono)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.reveal{opacity:.55;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* about + snapshot */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+.snap dl{margin:0;display:grid;gap:0}
+.snap .row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.snap .row:last-child{border:0}
+.snap dt{font:500 .72rem/1.6 var(--font-mono);color:var(--silt);text-transform:uppercase;letter-spacing:.08em}
+.snap dd{margin:0;font-size:.93rem;min-width:0}
+
+/* themes */
+.theme-card .num{font:500 .75rem var(--font-mono);color:var(--silt)}
+.theme-card h3{margin:8px 0 10px}
+.theme-card p{color:var(--muted);font-size:.95rem;margin:0}
+
+/* pipeline figure */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:760px;height:auto}
+.fig text{font-family:var(--font-body)}
+.fig .cap,figcaption{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:80ch}
+.flow{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.mapbox{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.mapbox svg{width:100%;height:auto;display:block;max-height:78vh}
+.land{fill:var(--chip);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.sea{fill:var(--bg)}
+.site{cursor:pointer}
+.site .dot{fill:var(--silt);stroke:var(--surface);stroke-width:2;transition:r .2s}
+.site .halo{fill:var(--silt);opacity:.3;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+.site:nth-child(2n) .halo{animation-delay:.8s}.site:nth-child(3n) .halo{animation-delay:1.6s}
+@keyframes ping{0%{transform:scale(.6);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.site text{font:500 14px var(--font-body);fill:var(--fg);paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.site.on .dot{fill:var(--accent)}
+.site.base .dot{fill:var(--accent)}
+.sitelist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.sitelist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:14px 1fr;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.sitelist button:hover,.sitelist button.on{border-color:var(--accent);background:var(--chip)}
+.sitelist button:focus-visible{outline:3px solid var(--accent)}
+.sitelist i{width:10px;height:10px;border-radius:50%;background:var(--silt);margin-top:7px}
+.sitelist .base i{background:var(--accent)}
+.sitelist strong{display:block;font-size:.95rem}
+.sitelist span{display:block;font-size:.85rem;color:var(--muted);line-height:1.45}
+.coord{font:400 .72rem var(--font-mono);color:var(--silt)}
+
+/* publications */
+.pubtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:999px;font:500 .82rem var(--font-body);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.search{flex:1;min-width:200px;max-width:340px;margin-left:auto;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:400 .9rem var(--font-body)}
+.chartgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px;margin-bottom:28px}
+.chartbox svg{width:100%;height:auto;display:block}
+.chartbox text{font:400 11px var(--font-body);fill:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.publist{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pub{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.pub .yr{font:500 .85rem var(--font-mono);color:var(--silt);padding-top:2px}
+.pub .ti{font-weight:600;line-height:1.4;margin-bottom:4px}
+.pub .au{font-size:.88rem;color:var(--muted);line-height:1.5}
+.pub .au b{color:var(--fg)}
+.pub .ve{font-size:.88rem;font-style:italic;color:var(--muted)}
+.pub .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.pub .badge{padding:2px 9px;border-radius:6px;font:500 .7rem var(--font-mono);background:var(--chip);color:var(--fg)}
+.pub .badge.award{background:var(--silt);color:var(--surface)}
+.pub a.doi{font:400 .75rem var(--font-mono)}
+.count{font:500 .85rem var(--font-mono);color:var(--muted);margin-bottom:6px}
+
+/* highlights */
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hl .card h3{margin:10px 0 8px;font-size:1.05rem}
+.hl .card p{font-size:.93rem;color:var(--muted);margin:0 0 10px}
+
+/* timeline */
+.tl{position:relative;margin:0;padding:0 0 0 26px;list-style:none;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.tl li{position:relative;min-width:0}
+.tl li::before{content:"";position:absolute;left:-26px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl .when{font:500 .78rem var(--font-mono);color:var(--silt)}
+.tl h3{font-size:1.02rem;margin:2px 0 2px}
+.tl .org{font-size:.9rem;color:var(--muted);margin:0 0 4px}
+.tl p.d{font-size:.9rem;color:var(--muted);margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.two h3.sub{margin-bottom:18px;font-size:1.3rem}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.toolgrid{display:grid;gap:12px;margin-top:14px}.toolgrid .item b{display:block;font-size:.95rem}.toolgrid .item small{color:var(--muted);font-size:.85rem}
+.bars{display:grid;gap:12px;margin-top:14px}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font-size:.9rem}
+.bar .track{height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.bar .fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--silt));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar.in .fill{width:var(--w)}
+
+.list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.list li{padding-left:18px;position:relative;font-size:.94rem}
+.list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.list small{color:var(--muted);display:block}
+
+/* contact */
+.contact{background:var(--hero-bg);color:var(--hero-fg);position:relative;overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.contact h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.contact p{color:var(--hero-muted)}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.mail code{font:500 1rem var(--font-mono);color:var(--hero-fg);padding:10px 14px;border:1px solid rgba(234,245,246,.25);border-radius:10px;overflow-wrap:anywhere;user-select:all}
+.links{display:grid;align-content:start;gap:8px;margin:0;padding:0;list-style:none}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid rgba(234,245,246,.2);border-radius:12px;color:var(--hero-fg);text-decoration:none;font-weight:500}
+.links a:hover{background:rgba(234,245,246,.08);border-color:var(--hero-accent)}
+.links a span{color:var(--hero-accent);font-family:var(--font-mono)}
+.refs{margin-top:28px;display:grid;gap:10px;font-size:.88rem;color:var(--hero-muted)}
+.refs b{color:var(--hero-fg);font-weight:600}
+footer{padding:22px 0;font-size:.82rem;color:var(--hero-muted);background:var(--hero-bg);border-top:1px solid rgba(234,245,246,.12)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  #cv .card{grid-template-columns:1fr!important}
+  .mapbox{position:static}
+  .hero-grid,.about,.mapgrid,.chartgrid,.two,.skills,.contact .wrap,.hl{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats .stat:last-child{grid-column:1/-1}
+  .portrait{order:-1;width:min(70%,260px)}
+  .brand{font-size:.95rem}
+}
+@media (max-width:560px){
+  .pub{grid-template-columns:1fr;gap:4px}
+  .bar{grid-template-columns:1fr}
+  .snap .row{grid-template-columns:1fr;gap:2px}
+  .nav ul{display:none}
+  .nav .wrap{justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .bar .fill{width:var(--w)}
+}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Jannatul Ferdos</a>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#map">Study areas</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme" id="themeBtn" aria-label="Switch colour theme" title="Switch colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="status"><i></i>Seeking a fully funded PhD</span>
+        <h1>Jannatul Ferdos</h1>
+        <div class="role">Lecturer, Department of Environmental Science, Hamdard University Bangladesh</div>
+        <p class="lede">I am an environmental scientist who links <b>air quality</b>, <b>coastal and climate hazards</b> and <b>public health</b>. I use remote sensing, GIS and spatial modelling to map who is exposed to risk, from landslides and floods in Chattogram to particulate pollution at ward level.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Contact me</a>
+          <a class="btn ghost" href="CV_Jannatul_Ferdos.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          <a class="btn ghost" href="#publications">Read my papers</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="rings"></div>
+        <div class="frame"><img alt="Portrait of Jannatul Ferdos" src="data:image/jpeg;base64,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"></div>
+        <div class="tag"><b>Munshiganj, Bangladesh</b>23.54° N, 90.53° E</div>
+      </div>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><b data-n="15">15</b><span>journal articles (14 published, 1 accepted)</span></div>
+      <div class="stat"><b data-n="13">13</b><span>international and national conference papers</span></div>
+      <div class="stat"><b data-n="5">5</b><span>funded research projects, 2 ongoing</span></div>
+      <div class="stat"><b data-n="93">93</b><span>students and early-career researchers trained</span></div>
+      <div class="stat"><b data-n="9">9</b><span>journals reviewed for, plus one associate editor role</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="sec-head"><span class="eyebrow">About</span><h2>From field surveys to satellite data, and back to communities</h2></div>
+      <p>My work starts with a simple question: where do hazards and people overlap, and how can we show it clearly enough for someone to act? I trained in Geography and Environmental Studies at the University of Chittagong, where I worked in the Climate Change and Resilience Lab and the Lab of Disaster Recovery and Emergency Response.</p>
+      <p>Today I teach at Hamdard University Bangladesh and work with research groups on landslide trigger thresholds, flood susceptibility, ward-level PM2.5 and PM10 mapping, and disaster risk reduction on the Chattogram coast. I also teach Python and ArcGIS Pro to students and early-career researchers.</p>
+      <p><b>I am looking for doctoral funding</b> to build geospatial and data-driven methods for hazard and exposure assessment, in a group that works across remote sensing, machine learning and public health.</p>
+    </div>
+    <aside class="card snap reveal" aria-label="Application snapshot">
+      <span class="eyebrow">Application snapshot</span>
+      <dl style="margin-top:12px">
+        <div class="row"><dt>Position</dt><dd>Lecturer, Hamdard University Bangladesh (Aug 2025 to present)</dd></div>
+        <div class="row"><dt>Degree</dt><dd>M.S. Geography and Environmental Studies, University of Chittagong, 3.59 / 4.00</dd></div>
+        <div class="row"><dt>Thesis</dt><dd>Sea level rise induced population displacement in the coastal areas of Bangladesh</dd></div>
+        <div class="row"><dt>Awards</dt><dd>Best Paper Award (2025); PAID-ESA full scholarship; 2 international gold awards</dd></div>
+        <div class="row"><dt>Fellowships</dt><dd>Research Fellow, Earth System Governance (Sweden), 2026 to present</dd></div>
+        <div class="row"><dt>Citations</dt><dd>30 citations, h-index 4 (ResearchGate)</dd></div>
+        <div class="row"><dt>Tools</dt><dd>Google Earth Engine, ArcGIS Pro, Python, R, SPSS</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="research" style="background:color-mix(in srgb,var(--chip) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Research</span><h2>Three threads, one method</h2>
+      <p>Each thread measures hazard, exposure or health impact on the ground and turns it into a map that decision makers can use.</p></div>
+    <div class="grid3">
+      <article class="card theme-card reveal">
+        <span class="num">THREAD A</span><h3>Landslide and flood early warning</h3>
+        <p>Susceptibility zoning and rainfall trigger thresholds for Chattogram Metropolitan Area and Banshkhali, built with YPSA and Save the Children for local anticipatory action. Flood susceptibility in Satkania and rapid inundation mapping with Sentinel-1 SAR for the August 2024 floods.</p>
+        <ul class="chips"><li>Susceptibility mapping</li><li>Trigger thresholds</li><li>Sentinel-1 SAR</li><li>Machine learning</li></ul>
+      </article>
+      <article class="card theme-card reveal">
+        <span class="num">THREAD B</span><h3>Air quality and exposure</h3>
+        <p>A review of air pollution trends, impacts and mitigation in Bangladesh, seasonal pollutant analysis in Dhaka, indoor air quality in hospitals, and ongoing ward-level PM2.5 and PM10 mapping for exposure assessment.</p>
+        <ul class="chips"><li>PM2.5 / PM10</li><li>Spatial interpolation</li><li>Exposure mapping</li><li>Urban heat</li></ul>
+      </article>
+      <article class="card theme-card reveal">
+        <span class="num">THREAD C</span><h3>Coastal and climate risk, and health</h3>
+        <p>Sea level rise and displacement (M.S. thesis), riverbank erosion and community resilience on the Sangu River, haor wetland land cover change, and climate-related health impacts in coastal communities.</p>
+        <ul class="chips"><li>Change detection</li><li>Riverbank erosion</li><li>Mixed methods</li><li>Climate and health</li></ul>
+      </article>
+    </div>
+
+    <figure class="fig reveal" style="margin:32px 0 0" aria-label="Research workflow figure">
+      <svg viewBox="0 0 960 250" role="img" aria-labelledby="pt pd">
+        <title id="pt">Research workflow</title>
+        <desc id="pd">Four stages: observe with satellite and field data, model hazards, map risk, and support local action.</desc>
+        <g id="stages"></g>
+      </svg>
+      <figcaption>Figure 1. How my projects move from data to decisions. The last stage reflects my work with YPSA and Save the Children on local-level landslide anticipatory action and with SEEP on disaster risk reduction in Chakaria and Sitakunda.</figcaption>
+    </figure>
+
+    <div class="hl" style="margin-top:32px">
+      <article class="card reveal"><span class="chip">Under review / submitted</span><h3>Landslide susceptibility and trigger thresholds, Chattogram and Banshkhali</h3><p>Combines susceptibility zoning with rainfall thresholds so that local committees can validate when to act. Findings were presented at three stakeholder meetings in 2025 hosted by YPSA and Save the Children, funded by the German Federal Foreign Office.</p></article>
+      <article class="card reveal"><span class="chip">Best Paper Award, 2025</span><h3>Community-based landslide risk management in Bandarban</h3><p>Co-authored with Prof. Muhammad Muhibbullah and H. A. Mahbub. Awarded at the 10th Annual Conference on Social Research in Bangladesh.</p></article>
+      <article class="card reveal"><span class="chip">Earth Systems and Environment, 2026</span><h3>Land cover and water change in the northeastern haors, 1990 to 2023</h3><p>Spatiotemporal LULC and NDWI analysis of the haor basin with geospatial techniques, a landscape where flooding and farming livelihoods are closely tied.</p></article>
+      <article class="card reveal"><span class="chip">Physics and Chemistry of the Earth, 2026</span><h3>Air pollution in Bangladesh: trends, impacts and mitigation</h3><p>A comprehensive review that identifies where monitoring and exposure evidence are still thin, and frames the ward-level mapping work that follows.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Study areas</span><h2>Where the fieldwork and mapping happen</h2>
+      <p>Select a place to see what I studied there. Coordinates are approximate.</p></div>
+    <div class="mapgrid">
+      <figure class="mapbox reveal" style="margin:0">
+        <svg viewBox="95 10 520 640" role="img" aria-label="Map of Bangladesh showing study areas">
+          <rect class="sea" x="0" y="0" width="700" height="660"/>
+          <path class="land" id="bdpath" d="M138.9,487.1L139.3,477.5L138.6,468.4L131.4,444.2L126.3,431.8L127,427.7L126.6,426.1L124.6,410L121.5,400.2L119.8,389.6L127.3,374.5L124.2,372L115.7,370.1L107.8,367.5L105.8,363.6L109.2,348.7L105.1,342.9L99.3,337L97.6,334.7L95.5,331.6L92.8,324L98.2,308.4L105.4,290L106.8,282.9L108.2,270.8L108.5,266.1L107.8,261.6L100,256.3L86.3,254.2L76.7,249.6L70.9,242.9L66.1,240.2L60.3,242.2L52.8,239.7L46.6,233L41.1,224.8L41.8,221L43.2,215.9L53.1,194.9L56.9,194.1L65.4,198.1L68.8,198.3L74.3,189.9L82.2,166.1L93.5,166.1L103.4,167L109.9,168.1L116.7,167.4L123.5,165.4L127.3,162.4L129.4,158.6L128.7,155.3L120.1,150.8L117.1,147.5L114.7,138L111.9,134.3L95.5,133.8L86.6,129.4L81.8,125.6L73.6,112.4L63,102.9L53.1,100.5L49,97.4L46.9,92.4L48.3,85.3L51.4,78.7L53.4,71.3L61.3,61.8L70.5,53.3L75,47.6L80.8,41.6L81.5,38.1L80.5,34.4L75.7,30.7L72.3,29.4L71.9,27.2L74,20.7L78.7,20L88.3,25.7L97.9,34.9L103.7,43.2L103.7,49.7L107.5,50.8L111.2,50.9L117.7,53.9L124.2,53L128.3,54.6L131.1,54.1L132.1,50.4L129,44.9L126.6,40.8L129.4,37L132.4,36.2L135.9,37.1L140.3,40.6L143.7,48L144.4,59.2L151.6,69.3L161.5,76.7L169,80L178.3,82.3L186.1,80L190.2,73L188.5,66.6L189.6,60.9L192.6,57.7L197.8,57.9L201.5,62.5L212.1,86.8L210.1,97.6L212.5,127L209.7,146.4L210.1,150.6L211.4,153.9L213.1,155.2L216.2,155.2L229.2,158.8L240.2,162.8L252.8,166.5L270.6,169.4L281.5,168.3L287.4,168.3L298.3,169.2L327.7,167.5L351.7,167.2L361.6,169.9L369.4,171L396.5,169L423.8,168.1L438.5,174.3L454.6,184.3L463.5,191.8L465.2,195.9L464.2,199.6L461.1,201.6L455.6,201.8L443,196.9L440.6,198.3L440.9,208.3L440.6,209.8L437.8,218.6L430,238.8L428.6,247.7L426.9,250L425.2,251.3L419,251.6L414.2,253.1L412.5,256.3L409.4,263L407.4,269.9L404.3,272.1L397.5,268.3L393,268.8L387.6,270.5L382.1,274.3L378.3,279.1L373.9,280.8L361.2,279.9L358.8,280.6L357.1,284L355.8,288.3L345.8,298.4L342.1,314.9L339.3,325.5L339.7,333.8L348.2,355.2L354,383L356.1,385.8L358.1,386.7L358.8,386.2L358.8,380.3L359.2,373.3L361.9,371.7L365.3,373.1L368.8,379.2L372.5,390.3L376.6,394.6L382.8,395.9L390,393.4L395.4,388.4L397.5,382.8L396.1,372.2L395.8,364.1L398.8,356.6L411.2,345.1L413.2,341.7L412.2,332L412.2,322.8L417,322.2L423.1,323.7L431,319.2L433.4,319.2L436.8,323.9L442.3,323.1L446.4,342.9L450.8,360.4L450.8,368.8L451.5,386.6L453.2,401.1L456.3,404.5L459.7,412.2L463.1,421.3L465.5,426.3L467.2,442.7L469.6,454.5L472.4,491.7L473.4,498.9L474.4,502.8L474.4,536.7L475.4,551L478.2,563.1L478.9,567.5L475.8,571.2L473.1,571.9L470.3,566.1L463.8,561.9L454.2,557.1L450.5,553.9L445.4,555.1L438.9,562.2L436.1,568.9L437.1,578.1L439.2,587.3L444,592.5L444.3,598.3L446,605.7L448.4,612.6L449.8,620L448.1,620L442.6,610.6L437.5,600.4L424.2,581L420,546.1L419.7,528.9L410.8,508.6L404.7,480.5L402.3,473.2L405.3,464.1L406,460.8L404.3,461.5L399.5,466.1L393.7,454.9L390,444.9L374.2,424L369.8,414.7L369.4,405.7L362.9,414.7L353.7,421.1L344.5,430.8L338.3,433.6L318.8,435.4L307.5,422.5L291.5,391.2L289.1,384.1L291.1,365.6L287.4,348.1L287.4,338.8L286.3,332.7L283.6,334.1L282.2,338.3L282.9,344.7L281.9,350.3L267.9,349.2L254.5,346.7L266.2,355.9L278.5,358L285,366.3L286,372.8L285.6,379.9L279.2,385.1L273.3,388.2L274.4,395.2L281.5,403.6L272.7,406.1L270.6,411.6L270.3,419.3L274.7,426.3L276.4,431.5L275.4,436.1L279.5,441.3L285.6,452L287.4,459.5L285,470.2L281.5,474.3L276.1,478.4L262.7,491.7L256.2,507L250.8,514.1L243.9,515.4L241.5,512.2L235.7,508.3L235.7,500.8L237.4,494.9L248.7,480.5L242.6,482.5L235.4,486.6L224.8,494.2L221,484.8L219,475.9L219,465L227.5,448.8L217.6,456.8L214.9,467L216.2,478.9L214.9,487.3L211.1,498.3L206,504.9L197.4,509.2L193.7,515.7L187.8,520.5L187.8,510.9L186.1,498.3L180,468.4L178.6,474.8L181.7,493.3L181.7,505.4L176.9,515L167.7,525.2L160.5,526.6L156.4,525.2L149.9,518.8L143,509.7L141.7,495.1ZM338.3,478.7L328.1,485.9L331.5,443.3L339,459.1L341.1,467.7ZM377,457.4L372.5,460.4L368.4,457.9L362.9,447.9L365.7,435.2L367.4,433.3L369.8,437.4L373.5,446.3L375.9,453.1ZM302.7,487.5L286.3,491L277.8,490L293.5,463.1L293.2,450.9L290.8,441.1L282.6,433.3L282.2,427.5L278.5,419.9L276.8,410.7L285.6,407.9L292.8,413.1L293.9,415.9L295.2,423.4L299,431.1L311.3,446.8L311.3,456.6L307.9,480.2ZM407.1,513.8L403.6,522.1L401.9,516.1L403.3,508.5L404.7,504.2L405.7,504.2L407.7,508.6ZM414.2,547L408.4,547.5L405.7,544.5L407.1,540.2L405.3,526.4L410.1,525L412.5,525.2L414.2,529.1L415.3,536.5ZM290.1,397.7L291.5,402.1L286.3,399.5L282.2,396.4L279.8,392.3L283.9,390.1Z"/>
+          <text x="470" y="610" style="font:italic 500 13px var(--font-body);fill:var(--muted);letter-spacing:.15em">BAY OF BENGAL</text>
+          <g id="sites"></g>
+        </svg>
+        <figcaption style="padding:6px 10px 4px">Figure 2. Study areas and place of work. Country outline from Natural Earth.</figcaption>
+      </figure>
+      <ul class="sitelist reveal" id="sitelist"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="publications" style="background:color-mix(in srgb,var(--chip) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Publications</span><h2>Journal articles, conference papers and writing</h2>
+      <p>Filter by type or search by keyword. An asterisk after a name marks the corresponding author for journal articles and the presenting author for conference papers.</p></div>
+    <div class="chartgrid reveal">
+      <div class="card chartbox"><h3 style="font-size:1rem">Output by year</h3><svg id="chart" viewBox="0 0 360 220" role="img" aria-label="Stacked bar chart of publications per year"></svg><div class="legend" id="legend"></div></div>
+      <div class="card"><h3 style="font-size:1rem;margin-bottom:12px">Where the work appears</h3>
+        <p style="color:var(--muted);font-size:.93rem;margin-bottom:10px">Peer-reviewed articles in Elsevier, Springer Nature, Wiley, Sage and Scopus-indexed journals, plus regional journals and international congress proceedings. Op-eds in <em>New Age</em> translate the research for a general reader.</p>
+        <ul class="chips"><li>Scientific Reports</li><li>Earth Systems and Environment</li><li>Physics and Chemistry of the Earth</li><li>Regional Studies in Marine Science</li><li>Health Science Reports</li><li>Next Research</li><li>New Age</li></ul>
+      </div>
+    </div>
+    <div class="pubtools">
+      <div class="filters" id="filters" role="group" aria-label="Filter publications"></div>
+      <label class="sr" for="q" style="position:absolute;left:-9999px">Search publications</label>
+      <input id="q" class="search" type="search" placeholder="Search title, author, journal">
+    </div>
+    <div class="count" id="count"></div>
+    <ol class="publist" id="publist"></ol>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap two">
+    <div class="reveal">
+      <h3 class="sub">Research and academic experience</h3>
+      <ol class="tl" id="exp"></ol>
+    </div>
+    <div class="reveal">
+      <h3 class="sub">Education</h3>
+      <ol class="tl" style="margin-bottom:36px">
+        <li><span class="when">2023 to 2024</span><h3>M.S. in Geography and Environmental Studies</h3><p class="org">University of Chittagong · 3.59 / 4.00</p><p class="d">Thesis group. Thesis on sea level rise induced population displacement in coastal Bangladesh.</p></li>
+        <li><span class="when">2018 to 2023</span><h3>B.Sc. in Geography and Environmental Studies</h3><p class="org">University of Chittagong · 3.55 / 4.00</p><p class="d">With research project.</p></li>
+      </ol>
+      <h3 class="sub">Awards and scholarships</h3>
+      <ul class="list">
+        <li><b>Best Paper Award</b><small>10th Annual Conference on Social Research in Bangladesh, 2025</small></li>
+        <li><b>Full scholarship, PAID-ESA</b><small>Professional Certificate in Humanitarian Action and Disaster Risk Reduction, 2025</small></li>
+        <li><b>Gold Award</b><small>2nd International Competition for Young Researchers, UniV Spain, 2022</small></li>
+        <li><b>Gold Award</b><small>1st International Poster Competition on Achieving SDGs in Developing Countries, 2021</small></li>
+        <li><b>Merit scholarships</b><small>LAC Solution (2022) and University Merit Scholarship (2018)</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="teaching" style="background:color-mix(in srgb,var(--chip) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Teaching, talks and service</span><h2>Sharing methods with students and practitioners</h2></div>
+    <div class="grid3">
+      <article class="card reveal"><h3>Teaching</h3>
+        <ul class="list" style="margin-top:14px">
+          <li><b>Lecturer</b>, Hamdard University Bangladesh, 2025 to present<small>Also Assistant Students Advisor</small></li>
+          <li><b>Data Analysis with Python</b>, UniV BD, 2026<small>18 participants</small></li>
+          <li><b>Python and ArcGIS Pro</b>, RIT Dhaka, 2026<small>30 participants, GIS instructor since 2025</small></li>
+          <li><b>Basic Research Workshop</b>, Doctrina Mentoring, 2025<small>45 undergraduates, IMRaD writing and Mendeley</small></li>
+        </ul></article>
+      <article class="card reveal"><h3>Invited talks and sessions</h3>
+        <ul class="list" style="margin-top:14px">
+          <li><b>AI tools for modern research</b>, 2026<small>Workshops at the BAU Research and Higher Study Summit and a National Research Seminar, 150 to 200 participants each</small></li>
+          <li><b>Landslide thresholds</b>, 2025<small>Local validation meetings in Banshkhali and Chattogram with YPSA and Save the Children</small></li>
+          <li><b>Disaster risk reduction findings</b>, 2026<small>SEEP research seminar, Cox's Bazar</small></li>
+          <li><b>Roundtable</b>, 2025<small>PINET, National Press Club, Dhaka</small></li>
+        </ul></article>
+      <article class="card reveal"><h3>Editorial and service</h3>
+        <ul class="list" style="margin-top:14px">
+          <li><b>Associate Editor</b>, Journal of Hamdard University Bangladesh<small>2026 to present</small></li>
+          <li><b>Reviewer</b> for Environment, Development and Sustainability; Earth Systems and Environment; BMC Public Health; Journal of Cleaner Production; and others<small>9 journals</small></li>
+          <li><b>Deputy Director</b>, Center for Advanced Research and Innovation<small>2024 to present</small></li>
+          <li><b>Executive team</b>, Disaster and Hazard Intelligence Unit, SAR.Sense<small>2025 to present</small></li>
+        </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Skills</span><h2>Technical toolkit</h2>
+      <p>Tools I use in research projects and teach in courses.</p></div>
+    <div class="skills">
+      <div class="card reveal"><h3>Geospatial and programming</h3>
+        <div class="toolgrid" id="bars1"></div></div>
+      <div class="card reveal"><h3>Methods applied</h3>
+        <ul class="chips" style="margin-top:14px">
+          <li>LULC change detection</li><li>NDWI</li><li>Landslide susceptibility</li><li>Flood susceptibility</li><li>Rainfall thresholds</li><li>Riverbank erosion analysis</li><li>Air quality trends</li><li>Spatial interpolation</li><li>Surveys</li><li>Mixed methods</li><li>KoboToolbox</li><li>Power BI</li><li>Origin Pro</li><li>Mendeley</li>
+        </ul>
+        <h3 style="margin-top:26px">Selected training</h3>
+        <ul class="list" style="margin-top:12px">
+          <li>Geospatial Data Analysis and Management, BIM with Esri Bangladesh, 2026</li>
+          <li>Earth Observation for Climate Adaptation, Chinese Academy of Sciences, 2025</li>
+          <li>Delta Planning and Management, IHE Delft, 2024</li>
+          <li>Geospatial Data Analysis with ChatGPT and GEE, United Nations University, 2024</li>
+        </ul>
+        <p style="font-size:.85rem;color:var(--muted);margin:14px 0 0">17 certified courses and 9 workshops in total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <div class="card reveal" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center">
+      <div>
+        <span class="eyebrow">Curriculum vitae</span>
+        <h2 style="margin:10px 0 12px">Full academic CV for PhD applications</h2>
+        <p style="color:var(--muted)">A six-page CV in standard academic format: research profile, education, appointments, funded projects, all publications with DOIs, teaching, talks, awards, peer review, skills and referees.</p>
+        <div class="cta" style="margin-top:18px">
+          <a class="btn" style="background:var(--accent);color:var(--accent-ink)" href="CV_Jannatul_Ferdos.pdf" target="_blank" rel="noopener">Open CV (PDF)</a>
+          <a class="btn" style="border-color:var(--line);color:var(--fg)" href="https://orcid.org/0009-0004-1106-4015" target="_blank" rel="noopener">ORCID 0009-0004-1106-4015</a>
+        </div>
+      </div>
+      <ul class="list">
+        <li><b>Education</b><small>M.S. 3.59 / 4.00 and B.Sc. 3.55 / 4.00, University of Chittagong</small></li>
+        <li><b>Publications</b><small>15 journal articles, 4 manuscripts in review, 2 book chapters, 13 conference papers</small></li>
+        <li><b>Funding and awards</b><small>5 research projects, Best Paper Award, PAID-ESA full scholarship</small></li>
+        <li><b>Referees</b><small>Three professors in Bangladesh and China, details on request</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <canvas id="flow2" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5"></canvas>
+  <div class="wrap" style="position:relative;padding-block:clamp(48px,7vw,88px)">
+    <div>
+      <span class="eyebrow" style="color:var(--hero-accent)">Contact</span>
+      <h2 style="margin:12px 0 14px">Let's talk about a PhD project</h2>
+      <p>I welcome conversations with supervisors and research groups working on hazards, exposure, remote sensing or climate and health. Write to me with your group's current funded positions and I am happy to share my full CV and research interests.</p>
+      <div class="mail"><code id="mailaddr">ferdos@hamdarduniversity.edu.bd</code>
+        <button class="btn primary" id="copy" type="button">Copy email</button>
+        <a class="btn ghost" href="mailto:ferdos@hamdarduniversity.edu.bd">Open mail app</a></div>
+      <p style="font-size:.9rem">Faculty of Science, Engineering and Technology, Hamdard City of Science, Education and Culture, Gazaria, Munshiganj-1510, Bangladesh.</p>
+      <div class="refs"><b>Academic referees</b>
+        <span>Prof. Dr. Md. Iqbal Sarwar, Geography and Environmental Studies, University of Chittagong</span>
+        <span>Prof. Dr. Kazi Md. Barkat Ali, Geography and Environmental Studies, University of Chittagong</span>
+        <span>Prof. Dr. Md. Mozammel Haque, School of Applied Meteorology, Nanjing University of Information Science and Technology</span>
+        <span>Contact details available on request.</span></div>
+    </div>
+    <ul class="links">
+      <li><a href="https://orcid.org/0009-0004-1106-4015" target="_blank" rel="noopener">ORCID <span>↗</span></a></li>
+      <li><a href="https://github.com/jannatulferdos24" target="_blank" rel="noopener">GitHub <span>↗</span></a></li>
+      <li><a href="https://scholar.google.com/citations?user=_KiPV8gAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <span>↗</span></a></li>
+      <li><a href="https://www.researchgate.net/profile/Jannatul-Ferdos-4" target="_blank" rel="noopener">ResearchGate <span>↗</span></a></li>
+      <li><a href="https://www.linkedin.com/in/jannatul-ferdos-854691168/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a></li>
+      <li><a href="https://www.earthsystemgovernance.org/person/jannatul-ferdos/" target="_blank" rel="noopener">Earth System Governance profile <span>↗</span></a></li>
+      <li><a href="https://www.hamdarduniversity.edu.bd/faculty_members/231" target="_blank" rel="noopener">Hamdard University faculty page <span>↗</span></a></li>
+      <li><a href="https://www.univbd.com/team/jannatul-ferdos-m-j-ferdous/" target="_blank" rel="noopener">UniV BD profile <span>↗</span></a></li>
+    </ul>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Jannatul Ferdos · Hamdard University Bangladesh</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s)}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
+
+/* ---------- theme toggle ---------- */
+var root=document.documentElement;
+try{var saved=localStorage.getItem("jf-theme");if(saved)root.setAttribute("data-theme",saved)}catch(e){}
+$("#themeBtn").addEventListener("click",function(){
+  var cur=root.getAttribute("data-theme");
+  var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  var next=dark?"light":"dark";root.setAttribute("data-theme",next);
+  try{localStorage.setItem("jf-theme",next)}catch(e){}
+  drawChart();
+});
+
+/* ---------- toast + copy ---------- */
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2200)}
+$("#copy").addEventListener("click",function(){
+  var txt=$("#mailaddr").textContent;
+  function fallback(){var r=document.createRange();r.selectNodeContents($("#mailaddr"));var s=getSelection();s.removeAllRanges();s.addRange(r);toast("Email selected, press copy")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("Email copied")},fallback)}else fallback();
+});
+
+/* ---------- flow-field canvas (river-like trails) ---------- */
+function flow(canvas,opts){
+  var ctx=canvas.getContext("2d"),W,H,P=[],dpr=Math.min(devicePixelRatio||1,2),run=true,raf;
+  var N=opts.n;
+  function size(){var r=canvas.getBoundingClientRect();W=canvas.width=Math.max(1,r.width*dpr);H=canvas.height=Math.max(1,r.height*dpr);
+    ctx.fillStyle=opts.bg;ctx.fillRect(0,0,W,H);P=[];for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*200})}
+  function ang(x,y,t){var s=.0016/dpr*1.4;return Math.sin(x*s+t*.0002)*1.6+Math.cos(y*s*1.3-t*.00015)*1.6+ (x/W)*.9}
+  function step(t){
+    ctx.fillStyle=opts.fade;ctx.fillRect(0,0,W,H);
+    ctx.lineWidth=1.1*dpr;
+    for(var i=0;i<P.length;i++){var p=P[i],a=ang(p.x,p.y,t),nx=p.x+Math.cos(a)*1.7*dpr,ny=p.y+Math.sin(a)*1.7*dpr;
+      ctx.strokeStyle=opts.col+(0.25+0.45*((i%7)/7))+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
+      p.x=nx;p.y=ny;p.a++;if(p.x<0||p.x>W||p.y<0||p.y>H||p.a>260){p.x=Math.random()*W;p.y=Math.random()*H;p.a=0}}
+  }
+  function loop(t){if(run){step(t);raf=requestAnimationFrame(loop)}}
+  size();
+  if(RM){for(var k=0;k<260;k++)step(k*40);}else{raf=requestAnimationFrame(loop)}
+  addEventListener("resize",function(){size();if(RM)for(var k=0;k<260;k++)step(k*40)});
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){run=es[0].isIntersecting;if(run&&!RM){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}}).observe(canvas)}
+}
+flow($("#flow"),{n:520,bg:"#06161c",fade:"rgba(6,22,28,.07)",col:"rgba(95,208,216,"});
+flow($("#flow2"),{n:260,bg:"#06161c",fade:"rgba(6,22,28,.08)",col:"rgba(224,162,79,"});
+
+/* ---------- counters ---------- */
+(function(){
+  if(RM||!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+    var n=+e.target.dataset.n,t0=performance.now();
+    (function tick(t){var k=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0)})},{threshold:.6});
+  document.querySelectorAll("[data-n]").forEach(function(b){io.observe(b)});
+})();
+
+/* ---------- reveal on scroll ---------- */
+(function(){
+  var items=document.querySelectorAll(".reveal,.bar");
+  if(!("IntersectionObserver" in window)){items.forEach(function(i){i.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  items.forEach(function(i){io.observe(i)});
+})();
+
+/* ---------- active nav link ---------- */
+(function(){
+  var links=[].slice.call(document.querySelectorAll("#menu a"));
+  if(!("IntersectionObserver" in window))return;
+  var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove("on")});var a=map[e.target.id];if(a)a.classList.add("on")}})},{rootMargin:"-45% 0px -50% 0px"});
+  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+})();
+
+/* ---------- Figure 1: workflow ---------- */
+(function(){
+  var S=[
+    {t:"Observe",s:["Sentinel-1 SAR, Landsat","Google Earth Engine","Rainfall and field records","Household surveys"]},
+    {t:"Model",s:["Change detection","Susceptibility models","Rainfall thresholds","Machine learning"]},
+    {t:"Map risk",s:["Hazard susceptibility zones","Ward-level PM2.5, PM10","Erosion and land cover","Exposed populations"]},
+    {t:"Support action",s:["Local trigger validation","Anticipatory action","Risk reduction practice","Policy and op-eds"]}
+  ];
+  var g=$("#stages"),ns="http://www.w3.org/2000/svg",out="";
+  S.forEach(function(st,i){
+    var x=20+i*236,w=200;
+    out+='<rect x="'+x+'" y="20" width="'+w+'" height="210" rx="14" fill="var(--bg)" stroke="var(--line)"/>';
+    out+='<text x="'+(x+18)+'" y="52" font-size="12" font-weight="500" fill="var(--silt)" style="font-family:var(--font-mono);letter-spacing:.1em">STAGE '+(i+1)+'</text>';
+    out+='<text x="'+(x+18)+'" y="82" font-size="20" font-weight="700" fill="var(--fg)" style="font-family:var(--font-display)">'+st.t+'</text>';
+    st.s.forEach(function(l,j){out+='<circle cx="'+(x+24)+'" cy="'+(112+j*28)+'" r="3.5" fill="var(--accent)"/><text x="'+(x+38)+'" y="'+(116+j*28)+'" font-size="13" fill="var(--fg)">'+l+'</text>'});
+    if(i<3)out+='<path class="flow" d="M'+(x+w+2)+' 125 H'+(x+236-2)+'"/><path d="M'+(x+236-8)+' 119 l8 6 -8 6" fill="none" stroke="var(--accent)" stroke-width="2"/>';
+  });
+  g.innerHTML=out;
+})();
+
+/* ---------- Figure 2: map ---------- */
+(function(){
+  var SITES={"dhaka": [267.9, 310], "munshiganj": [279.3, 338], "chattogram": [402.8, 461.8], "banshkhali": [419.9, 495.6], "sitakunda": [386.7, 433], "chakaria": [414.2, 520.2], "coxs": [417.1, 552.9], "haor": [366.7, 212], "sangu": [423.7, 491.5], "satkania": [423.7, 488.4], "jashore": [153.9, 376.3], "meherpur": [98.8, 315.2], "saintmartin": [449.4, 636.4], "sylhet": [406.6, 197.4], "rajshahi": [96, 251.7]};
+  var info=[
+    {k:"haor",n:"Northeastern haor basin",d:"Land cover and NDWI change from 1990 to 2023 (Earth Systems and Environment, 2026).",dx:14,dy:4},
+    {k:"dhaka",n:"Dhaka",d:"Seasonal variation of key air pollutants; air pollution and mental health, Dhaka and Rajshahi.",dx:-14,dy:4,a:"end"},
+    {k:"munshiganj",n:"Munshiganj, Hamdard University",d:"Where I teach and work since August 2025.",base:1,dx:-14,dy:18,a:"end"},
+    {k:"jashore",n:"Jashore",d:"Urban environmental quality measured with a satisfaction index.",dx:-14,dy:4,a:"end"},
+    {k:"sitakunda",n:"Sitakunda",d:"Disaster risk reduction and response practices on the coast (SEEP, BMZ project).",dx:14,dy:4},
+    {k:"chattogram",n:"Chattogram city",d:"Landslide susceptibility and rainfall thresholds, urban heat, runoff, PM mapping and flood susceptibility in Satkania.",dx:14,dy:4},
+    {k:"banshkhali",n:"Banshkhali",d:"Landslide trigger thresholds and riverbank erosion on the Sangu River.",dx:14,dy:4},
+    {k:"chakaria",n:"Chakaria",d:"Disaster risk reduction and response practices (SEEP, BMZ project).",dx:14,dy:4},
+    {k:"coxs",n:"Cox's Bazar",d:"Tourism, sustainability and climate-related health in coastal communities.",dx:14,dy:4}
+  ];
+  var coords={haor:"24.75° N, 91.45° E",dhaka:"23.81° N, 90.41° E",munshiganj:"23.54° N, 90.53° E",jashore:"23.17° N, 89.21° E",sitakunda:"22.62° N, 91.66° E",chattogram:"22.34° N, 91.83° E",banshkhali:"22.01° N, 92.01° E",chakaria:"21.77° N, 91.95° E",coxs:"21.45° N, 91.98° E"};
+  var ox=90; /* shift the country right so labels fit on both sides */
+  var g=$("#sites"),list=$("#sitelist"),ns="http://www.w3.org/2000/svg";
+  $("#bdpath").setAttribute("transform","translate("+ox+",0)");
+  function select(k){
+    document.querySelectorAll(".site").forEach(function(s){s.classList.toggle("on",s.dataset.k===k)});
+    list.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
+  }
+  info.forEach(function(s){
+    var p=SITES[s.k],x=p[0]+ox,y=p[1];
+    var grp=document.createElementNS(ns,"g");grp.setAttribute("class","site"+(s.base?" base":""));grp.dataset.k=s.k;grp.setAttribute("tabindex","0");grp.setAttribute("role","button");grp.setAttribute("aria-label",s.n);
+    grp.innerHTML='<circle class="halo" cx="'+x+'" cy="'+y+'" r="9"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="'+(s.base?8:6)+'"/><text x="'+(x+s.dx)+'" y="'+(y+s.dy)+'" text-anchor="'+(s.a||"start")+'">'+s.n.split(",")[0]+'</text>';
+    grp.addEventListener("click",function(){select(s.k)});
+    grp.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();select(s.k)}});
+    g.appendChild(grp);
+    var li=el("li");var b=el("button",{type:"button","data-k":s.k},'<i></i><div><strong>'+s.n+'</strong><span>'+s.d+'</span><span class="coord">'+coords[s.k]+'</span></div>');
+    if(s.base)b.classList.add("base");
+    b.addEventListener("click",function(){select(s.k)});b.addEventListener("mouseenter",function(){select(s.k)});
+    li.appendChild(b);list.appendChild(li);
+  });
+  select("chattogram");
+})();
+
+/* ---------- Publications ---------- */
+var T={J:"Journal article",C:"Conference paper",B:"Book chapter",W:"Op-ed and blog",R:"Under review"};
+var COL={J:"var(--accent)",C:"var(--silt)",O:"var(--muted)"};
+var PUBS=[
+ {t:"J",y:2026,au:"Ferdos, J.*, Hassan, M. L., Hasan, S. M., Siddik, M. A. B., & Haque, M. M.",ti:"Air pollution in Bangladesh: A comprehensive review of current trends, impacts, and mitigation approaches",ve:"Physics and Chemistry of the Earth, Parts A/B/C, 144, 104542",doi:"10.1016/j.pce.2026.104542",b:"Scopus"},
+ {t:"J",y:2026,au:"Hassan, M. L., Monwar, M. M.*, Tanmoy, O. H. S., Ferdos, J., Ariyanto, D., & Kibria, G.",ti:"The mangroves of South Asia: A review in light of biodiversity, economic importance and threats",ve:"Regional Studies in Marine Science",doi:"10.1016/j.rsma.2026.105223",b:"Scopus"},
+ {t:"J",y:2026,au:"Siddik, M. A. B.*, Mahmud, A., Ali, A., Ferdos, J., Mahdee, M. T. A., & Guo, H.",ti:"Impact of air pollution on mental health in Bangladesh: A comparison between Dhaka and Rajshahi",ve:"Scientific Reports",doi:"10.1038/s41598-026-36158-1",b:"Scopus"},
+ {t:"J",y:2026,au:"Ferdos, J.*, Rahman, A. M., Rahman, M. W., Nasif, S. O., Sayeed, K. M. A., & Jazib, A.",ti:"Spatiotemporal analysis of LULC and NDWI changes in the northeastern haor areas of Bangladesh (1990–2023) using geospatial techniques",ve:"Earth Systems and Environment",doi:"10.1007/s41748-026-01025-6",b:"Scopus"},
+ {t:"J",y:2026,au:"Ferdos, J.*, Ali, K. M. B., Choyon, M. S. H., & Ismail, H. B.",ti:"Tourism development and sustainability: Socio-economic and environmental impacts in Cox’s Bazar, Bangladesh",ve:"Geojournal of Tourism and Geosites, 64(1), 145–155",doi:"10.30892/gtg.64112-1662",b:"Scopus"},
+ {t:"J",y:2026,au:"Hasan, M. A.*, Ferdos, J., & Habib, M. A.",ti:"Multipolarity and regionalism: The opportunities and challenges for South Asia",ve:"Global Journal of Emerging Market Economies",doi:"10.1177/09749101261415714",b:"Scopus"},
+ {t:"J",y:2025,au:"Hasan, M. A.*, Ferdos, J., & Habib, M. A.",ti:"Ripple effects of the Trump tariff war: Implications for South Asia in the context of geopolitical and geoeconomic dynamics",ve:"Theoretical and Practical Research in Economic Fields, 16(4), 959",doi:"10.14505/tpref.v16.4(36).12"},
+ {t:"J",y:2025,au:"Ali, K. M. B., Ferdos, J., & Molla, M. H.",ti:"Climate change and public health in Bangladesh: Perceptions, vulnerabilities, and empirical evidence from coastal communities",ve:"Journal of Sustainability and Environmental Management, 4(2), 130–143",doi:"10.3126/josem.v4i2.91549"},
+ {t:"J",y:2025,au:"Ferdos, J., Rahman, M. W., Ali, K. M. B.*, & Mahmud, M. S.",ti:"Assessment of riverbank erosion and community resilience in Banshkhali Upazila, Bangladesh: A mixed-methods approach on the Sangu River",ve:"Chittagong University Journal of Biological Sciences, 13(1&2), 77–85",doi:"10.3329/cujbs.v13i1.86248"},
+ {t:"J",y:2025,au:"Ferdos, J.*, Rahman, M. W., & Ali, K. M. B.",ti:"Groundwater and aquifer usage for human consumption and irrigation in the southwestern coastal region of Bangladesh: A review",ve:"Chittagong University Journal of Biological Sciences, 13(1&2), 23–30",doi:"10.3329/cujbs.v13i1.86231"},
+ {t:"J",y:2025,au:"Ferdos, J.*, Rahman, M. W., Hossain, I., Sayeed, K. M. A., & Ali, M. K. B.",ti:"Impact of river erosion on agricultural practices in Bangladesh: Review of secondary data",ve:"Indian Journal of Ecology, 52(5), 948–954",doi:"10.55362/IJE/2025/4596"},
+ {t:"J",y:2025,au:"Siddik, M. A. B.*, Shakil, M. R., Hasan, M. Z., Ferdos, J., et al.",ti:"Unraveling internet addiction among adolescents in Bangladesh and its association with the risk of eating disorders, body mass index, and other factors: A cross-sectional study",ve:"Health Science Reports, 8(5)",doi:"10.1002/hsr2.70771",b:"Wiley"},
+ {t:"J",y:2024,au:"Rahman, M. A.*, Sayeed, K. M. A., Ferdos, J., Razzak, M. A., Muktadir, M. A., & Rahaman, M. H.",ti:"Comparative assessment of indoor air quality and comfort parameters in government and non-government hospitals in southwestern Bangladesh",ve:"Next Research, 100063",doi:"10.1016/j.nexres.2024.100063",b:"Elsevier"},
+ {t:"J",y:2024,au:"Ali, K. M. B., & Ferdos, J.*",ti:"Analysis of urban environmental quality using satisfaction index: An empirical assessment of Jashore Pourashava (Municipality), Bangladesh",ve:"Kathmandu University Journal of Science, Engineering and Technology, 18(2)",doi:"10.70530/kuset.v18i2.579"},
+ {t:"J",y:2024,au:"Rahman, M. W., Ferdos, J.*, & Haque, M. E.",ti:"Evaluating riverbank erosion, accretion, and channel shifting of Bukhainagar river (1990–2020) using GIS and RS techniques in southern Bangladesh",ve:"Journal of Geology, Ecology, and Landscapes",b:"Accepted"},
+
+ {t:"R",y:2026,au:"Ferdos, J.*, & Sarwar, I.",ti:"Ward-level spatial mapping of PM2.5 and PM10",ve:"International Journal of Environmental Science and Technology",b:"Under review"},
+ {t:"R",y:2026,au:"Ferdos, J.*, & Sarwar, I.",ti:"Landslide susceptibility assessment and trigger threshold development at Chattogram Metropolitan and Banshkhali Upazila, Bangladesh",ve:"Manuscript",b:"Submitted"},
+ {t:"R",y:2026,au:"Ferdos, J.*, Sarwar, I., & Sumi, F. A.",ti:"Assessment of flood susceptibility zoning and mitigation measures: A case study in Satkania Upazila, Chattogram District",ve:"Manuscript",b:"Submitted"},
+ {t:"R",y:2026,au:"Ferdos, J.*",ti:"Hydraulic load transfer and institutional overload in Bangladesh’s haor wetlands: A conceptual viewpoint",ve:"Research in Ecology",b:"Submitted"},
+
+ {t:"B",y:2026,au:"Hasan, M. L., Ferdos, J.*, & Rahman, A. M.",ti:"Multi-scale marine monitoring and ocean observations for enhanced governance frameworks: From ancient maritime knowledge to contemporary remote sensing technologies",ve:"In Perspectives in Ocean, Marine and Coastal Governance. Springer",b:"Accepted"},
+ {t:"B",y:2025,au:"Ali, M. K. B., Sarwar, M. I.*, & Ferdos, J.",ti:"Shrine-based economic activities of Sylhet Metropolitan Area",ve:"In Sylhet Mohanagar Bhougolik Somikkha. Chandrabati Academy, Dhaka"},
+
+ {t:"C",y:2026,au:"Ferdos, J.*, & Rahman, M. W.",ti:"Mapping urban heat and the cooling role of green and blue space in Chattogram City, Bangladesh, using Landsat and Google Earth Engine (2015–2025)",ve:"MIP-GIS 2026, 1st International Conference (Online), India"},
+ {t:"C",y:2026,au:"Ferdos, J.*, & Rahman, M. W.",ti:"Rapid flood inundation mapping and cropland exposure assessment using Sentinel-1 SAR and machine learning: The August 2024 floods in eastern Bangladesh",ve:"MIP-GIS 2026, 1st International Conference (Online), India"},
+ {t:"C",y:2025,au:"Ferdos, J.*",ti:"Remote sensing-based assessment of urbanization impacts on urban interception and runoff dynamics in Chattogram under climate change",ve:"IX International Antalya Scientific Research and Innovative Studies Congress, Türkiye"},
+ {t:"C",y:2025,au:"Ferdos, J.*, Tusher, S. M. S. H., & Wakil, A.",ti:"Trends and changes in agricultural land use and land cover in Rawzan and Hatahazari Upazilas, Chittagong District (1990–2022)",ve:"VI International Congress of Cultural Landscapes, Amasya, Türkiye"},
+ {t:"C",y:2025,au:"Muhibbullah, M., Mahbub, H. A., & Ferdos, J.",ti:"Community-based approaches to landslide risk management under changing climate in Bandarban District of Bangladesh",ve:"10th Annual Conference on Social Research in Bangladesh, Dhaka",b:"Best Paper Award",award:1},
+ {t:"C",y:2025,au:"Ferdos, J., Hossain, M., Rahman, N., Chowdhury, R., & Hossain, R.",ti:"Geopolitical trends and key players in South Asia: Insights from a Bangladeshi viewpoint",ve:"1st International Conference on Bangladesh Studies, Jagannath University, Dhaka"},
+ {t:"C",y:2025,au:"Hasan, S. M. M., Ferdos, J., Rubel, M., Rahman, A. K. M. L., Hossain, M. L., & Haque, M. M.",ti:"Seasonal variations of key air pollutants in the highly polluted city: Dhaka, Bangladesh",ve:"ICRAC-2024, Jagannath University, Dhaka"},
+ {t:"C",y:2024,au:"Ferdos, J.*, Rahman, M. W., Hossain, I., & Sayeed, K. M. A.",ti:"Analyzing the impact of river erosion on agriculture in Bangladesh: A review on secondary data perspective",ve:"International Congress on Landscape Architecture, Ege University, İzmir, Türkiye"},
+ {t:"C",y:2024,au:"Rahman, M. W., & Ferdos, J.*",ti:"A comprehensive review of the contamination of groundwater in Bangladesh",ve:"International Congress on Landscape Architecture, Ege University, İzmir, Türkiye"},
+ {t:"C",y:2024,au:"Rahman, M. W., & Ferdos, J.",ti:"Groundwater and aquifer usage for human consumption and irrigation in the southwestern coastal region of Bangladesh: A review",ve:"6th International Congress on Contemporary Scientific Research, Paris, France",doi:"10.5281/zenodo.14198679"},
+ {t:"C",y:2024,au:"Sayeed, K. M. A., Ferdos, J.*, & Rahman, M. W.",ti:"Climate change impacts and REDD+ strategies: A comprehensive analysis of land use change in Bangladesh",ve:"12th International Mardin Artuklu Scientific Researches Conference, Türkiye"},
+ {t:"C",y:2024,au:"Rahman, M. W., & Ferdos, J.*",ti:"Evaluating riverbank erosion and community resilience in Southern Bangladesh using standard techniques",ve:"16th International Congress Scientific Research, China to Adriatic"},
+ {t:"C",y:2024,au:"Ferdos, J.*, & Rahman, M. W.",ti:"Environmental problems and conservation approach to coastal biodiversity of Saint Martin Island",ve:"4th International Eurasia Scientific Research and Innovation Congress, Azerbaijan"},
+
+ {t:"W",y:2026,au:"Ferdos, J.",ti:"Preventable losses, repeated failures",ve:"New Age, 14 July 2026",url:"https://epaper.newagebd.net/detail/518260/7992"},
+ {t:"W",y:2026,au:"Ferdos, J.",ti:"Health toll of a drowning coast",ve:"New Age, 26 May 2026",url:"https://www.newagebd.net/post/opinion/300853/health-toll-of-a-drowning-coast"},
+ {t:"W",y:2026,au:"Ferdos, J.",ti:"Haor farmers need more than pity",ve:"New Age, 6 May 2026",url:"https://www.newagebd.net/post/opinion/298838/haor-farmers-need-more-than-pity"},
+ {t:"W",y:2025,au:"Ferdos, J.*",ti:"Bangladesh’s climate frontline: Stories of hope and resilience",ve:"Blog, UniV, Zaragoza, Spain"},
+ {t:"W",y:2024,au:"Ferdos, J.*",ti:"Eucalyptus plant: A resourceful ally or environmental foe",ve:"Science and Tech Perspective, Dhaka"},
+ {t:"W",y:2024,au:"Ferdos, J.*",ti:"Climate crisis in Bangladesh: The rising threat of sea levels",ve:"Newsletter, UniV, Zaragoza, Spain"}
+];
+var FILTERS=[["all","All"],["J","Journal articles"],["C","Conference papers"],["B","Book chapters"],["W","Op-eds and blogs"],["R","In review"]];
+var state={f:"all",q:""};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function renderPubs(){
+  var q=state.q.toLowerCase(),n=0,h="";
+  PUBS.forEach(function(p){
+    if(state.f!=="all"&&p.t!==state.f)return;
+    var hay=(p.au+" "+p.ti+" "+p.ve).toLowerCase();if(q&&hay.indexOf(q)<0)return;n++;
+    var au=esc(p.au).replace(/Ferdos, J\.\*?/g,function(m){return "<b>"+m+"</b>"});
+    var meta="";
+    if(p.b)meta+='<span class="badge'+(p.award?' award':'')+'">'+p.b+'</span>';
+    meta+='<span class="badge">'+T[p.t]+'</span>';
+    if(p.doi)meta+='<a class="doi" href="https://doi.org/'+p.doi+'" target="_blank" rel="noopener">doi:'+p.doi+'</a>';
+    if(p.url)meta+='<a class="doi" href="'+p.url+'" target="_blank" rel="noopener">Read online</a>';
+    h+='<li class="pub"><div class="yr">'+p.y+'</div><div><div class="ti">'+esc(p.ti)+'</div><div class="au">'+au+'</div><div class="ve">'+esc(p.ve)+'</div><div class="meta">'+meta+'</div></div></li>';
+  });
+  $("#publist").innerHTML=h||'<li class="pub"><div></div><div class="au">No matches. Try a different keyword or filter.</div></li>';
+  $("#count").textContent=n+" of "+PUBS.length+" items";
+}
+(function(){
+  var f=$("#filters");
+  FILTERS.forEach(function(x){var b=el("button",{type:"button","aria-pressed":x[0]===state.f},x[1]);b.addEventListener("click",function(){state.f=x[0];f.querySelectorAll("button").forEach(function(c){c.setAttribute("aria-pressed",c===b)});renderPubs()});f.appendChild(b)});
+  $("#q").addEventListener("input",function(e){state.q=e.target.value;renderPubs()});
+  renderPubs();
+})();
+
+/* chart computed from the list above (excludes manuscripts in review) */
+function drawChart(){
+  var yrs=[2024,2025,2026],cats=[["J","Journal"],["C","Conference"],["O","Chapters and writing"]],d={};
+  yrs.forEach(function(y){d[y]={J:0,C:0,O:0}});
+  PUBS.forEach(function(p){if(p.t==="R")return;var c=p.t==="J"?"J":p.t==="C"?"C":"O";d[p.y][c]++});
+  var max=0;yrs.forEach(function(y){var s=d[y].J+d[y].C+d[y].O;if(s>max)max=s});
+  var top=Math.ceil(max/5)*5,L=34,R=350,B=190,T=16,bw=62,out="";
+  for(var v=0;v<=top;v+=5){var y=B-(B-T)*v/top;out+='<line x1="'+L+'" x2="'+R+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>'}
+  yrs.forEach(function(yr,i){
+    var cx=L+(R-L)*(i+.5)/yrs.length,acc=0,tot=0;
+    cats.forEach(function(c){var n=d[yr][c[0]];if(!n)return;var h=(B-T)*n/top,y=B-(B-T)*acc/top-h;
+      out+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(h-1.5)+'" rx="3" fill="'+COL[c[0]]+'"><title>'+yr+' '+c[1]+': '+n+'</title></rect>';
+      if(h>16)out+='<text x="'+cx+'" y="'+(y+h/2+3)+'" text-anchor="middle" style="fill:#fff;font-weight:600">'+n+'</text>';acc+=n;tot+=n});
+    out+='<text x="'+cx+'" y="'+(B-(B-T)*tot/top-6)+'" text-anchor="middle" style="fill:var(--fg);font-weight:600">'+tot+'</text>';
+    out+='<text x="'+cx+'" y="'+(B+18)+'" text-anchor="middle" style="font-size:12px">'+yr+'</text>';
+  });
+  $("#chart").innerHTML=out;
+  $("#legend").innerHTML=cats.map(function(c){return '<span><i style="background:'+COL[c[0]]+'"></i>'+c[1]+'</span>'}).join("");
+}
+drawChart();
+
+/* ---------- Experience timeline ---------- */
+var EXP=[
+ ["Aug 2025 to present","Lecturer","Hamdard University Bangladesh","Department of Environmental Science, Faculty of Science, Engineering and Technology."],
+ ["Jan 2026 to present","Research Fellow","Earth System Governance, Sweden",""],
+ ["Jan 2026 to present","Research Associate","Disaster and Development Organization (DADO)",""],
+ ["Aug 2025 to present","Research Scholar","SAR.Sense","Executive team member, Disaster and Hazard Intelligence Unit."],
+ ["Apr 2025 to present","Research Fellow","University of Chittagong","Disaster risk reduction, management and response practices in Chakaria and Sitakunda, funded by SEEP, Anando, WHH and BMZ. PI: Prof. Dr. Muhammad Muhibbullah."],
+ ["Jan to Apr 2025","Research Fellow and Project Coordinator","LDRER Lab, University of Chittagong","Landslide susceptibility and trigger thresholds at Chattogram and Banshkhali, funded by YPSA and Save the Children under the German Federal Foreign Office. PI: Prof. Dr. Iqbal Sarwar."],
+ ["Sep 2023 to Jan 2025","Graduate Research Associate","CCR Lab, University of Chittagong","Sea level rise induced population displacement in coastal Bangladesh. PI: Prof. Dr. Md. Atiqur Rahman."],
+ ["Sep 2022 to Sep 2023","Research Assistant","University of Chittagong","Climate change impacts on the health of coastal communities, funded by the Chittagong University Research Cell. PI: Prof. Dr. Kazi Md. Barkat Ali."],
+ ["Feb 2022 to present","Assistant Director (virtual)","UniV, Zaragoza, Spain","Career Development Unit and Research and Development Unit."],
+ ["Oct to Nov 2021","Data Processing Specialist","YPSA, Chattogram","Community engagement in countering violent extremism in Cox's Bazar, funded by GCERF."]
+];
+$("#exp").innerHTML=EXP.map(function(e){return '<li><span class="when">'+e[0]+'</span><h3>'+e[1]+'</h3><p class="org">'+e[2]+'</p>'+(e[3]?'<p class="d">'+e[3]+'</p>':'')+'</li>'}).join("");
+
+/* ---------- skills ---------- */
+$("#bars1").innerHTML=[["ArcGIS Pro","Taught at RIT Dhaka; used for susceptibility and zoning maps"],["Google Earth Engine","Urban heat, LULC and NDWI change detection"],["Python","Taught at UniV BD and RIT; geospatial analysis and machine learning"],["Sentinel-1 SAR and Landsat","Flood inundation and land cover mapping"],["R and SPSS","Statistical analysis and visualisation"],["KoboToolbox and Power BI","Field data collection and dashboards"]].map(function(s){return '<div class="item"><b>'+s[0]+'</b><small>'+s[1]+'</small></div>'}).join("");
+})();
+</script>
